@@ -607,6 +607,9 @@ h3, h4 {
   .ruta { grid-template-columns: 17rem 1fr; gap: 3rem; align-items: center; }
   .bloques--dos .bloque:nth-child(2) { grid-row: auto; grid-column: auto; }
   .por-hacer { grid-template-columns: 1fr 1fr; }
+  /* Si la última tarjeta queda sola en su fila, ocupa todo el ancho */
+  .bloques--dos .bloque:last-child:nth-child(odd),
+  .por-hacer li:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .pie__interior { padding: 4.5rem 2rem 2.5rem; }
   .contacto { grid-template-columns: repeat(3, 1fr); }
   .contacto a { flex-direction: column; justify-content: flex-start; }
