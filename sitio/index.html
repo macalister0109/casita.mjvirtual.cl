@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Esta página vive en mi casa · Macarena</title>
-  <meta name="description" content="Cómo convertí un PC antiguo en un servidor casero con Proxmox, Debian y Docker. Esta página se sirve desde ese mismo equipo.">
+  <meta name="description" content="Cómo convertí un PC antiguo en un servidor casero con Proxmox, Debian y Docker. Qué funciona hoy, qué salió mal y qué viene. Esta página se sirve desde ese mismo equipo.">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#050a06" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#f3f0e4" media="(prefers-color-scheme: light)">
@@ -251,19 +251,77 @@
         <h3><span class="comentario" aria-hidden="true">// </span>Lo bueno de este esquema</h3>
         <p>
           Quien visita la página nunca se conecta directamente a mi casa: solo habla con el VPS.
-          Mi casa queda detrás, y el único camino hacia ella es el túnel.
+          Desde internet, el único camino hacia esta página es el túnel, y no tuve que abrir
+          puertos en el router de mi casa.
+        </p>
+        <p>
+          Para administrar el servidor uso un acceso privado y separado, que no está abierto
+          al público.
         </p>
       </div>
     </section>
 
-    <!-- 5. LO QUE SALIÓ MAL -->
+    <!-- 5. LO QUE YA FUNCIONA -->
+    <section class="seccion" id="lo-que-funciona" aria-labelledby="titulo-funciona">
+      <p class="comando" aria-hidden="true"><span class="prompt">$</span> ls ya-funciona/</p>
+      <h2 id="titulo-funciona">Lo que ya funciona</h2>
+
+      <p class="intro">
+        La casita ya tiene habitantes. Esto es lo que está instalado y para qué lo uso.
+      </p>
+
+      <div class="bloques bloques--dos">
+        <article class="bloque">
+          <h3><span class="comentario" aria-hidden="true">// </span>Esta página</h3>
+          <p>
+            Ya está en línea, servida desde el PC de mi casa. Si estás leyendo esto, funciona.
+          </p>
+        </article>
+
+        <article class="bloque">
+          <h3><span class="comentario" aria-hidden="true">// </span>Una base de datos para practicar</h3>
+          <p>
+            Instalé <strong>Oracle Database Free</strong> en Docker con el modelo HR, una empresa
+            de ejemplo con empleados y departamentos. La idea es usarla con mis estudiantes sin
+            instalar la base de datos PC por PC: basta con conectarse desde SQL Developer.
+          </p>
+        </article>
+
+        <article class="bloque">
+          <h3><span class="comentario" aria-hidden="true">// </span>Bloqueo de sitios</h3>
+          <p>
+            Uso <strong>AdGuard Home</strong>, un filtro que corta el acceso a los sitios que yo
+            elija. Lo probé bloqueando TikTok en mi propio computador y me pareció genial. Le veo
+            mucho potencial: incluso se pueden bloquear los sitios de IA.
+          </p>
+        </article>
+
+        <article class="bloque">
+          <h3><span class="comentario" aria-hidden="true">// </span>Un panel para los contenedores</h3>
+          <p>
+            Con <strong>Portainer</strong> manejo mis contenedores desde una página web, sin
+            escribir cada orden en la terminal.
+          </p>
+        </article>
+
+        <article class="bloque">
+          <h3><span class="comentario" aria-hidden="true">// </span>Respaldos</h3>
+          <p>
+            Hago respaldos completos del servidor en un <strong>segundo disco</strong>. Llegar a
+            eso tuvo <a href="#otros-tropiezos">su propio tropiezo</a>.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6. LO QUE SALIÓ MAL -->
     <section class="seccion" id="que-salio-mal" aria-labelledby="titulo-mal">
       <p class="comando" aria-hidden="true"><span class="prompt">$</span> cat bitacora-del-error.log</p>
       <h2 id="titulo-mal">Lo que salió mal (y qué aprendí)</h2>
 
       <p class="intro">
         No todo funcionó a la primera. Este fue el tropiezo más importante, contado como
-        lo mostraría la pantalla de arranque de un servidor.
+        lo mostraría la pantalla de arranque de un servidor. Más abajo hay otros dos.
       </p>
 
       <ol class="registro">
@@ -309,9 +367,44 @@
           </p>
         </article>
       </div>
+
+      <h3 class="subtitulo subtitulo--aparte" id="otros-tropiezos">Otros dos tropiezos</h3>
+      <div class="bloques bloques--dos">
+        <article class="bloque">
+          <h4><span class="comentario" aria-hidden="true">// </span>El respaldo en el mismo disco</h4>
+          <p>
+            Guardé un respaldo en el mismo disco del servidor. Si ese disco fallaba, perdía
+            <strong>las dos cosas</strong>. Lo corregí usando el otro disco.
+          </p>
+        </article>
+        <article class="bloque">
+          <h4><span class="comentario" aria-hidden="true">// </span>Oracle ocupa mucha memoria</h4>
+          <p>
+            Usa unos <strong>2,6 de los 4 GB</strong> de la máquina virtual. Lo apago cuando no
+            lo uso, y sus datos se mantienen.
+          </p>
+        </article>
+      </div>
     </section>
 
-    <!-- 6. LO QUE VIENE -->
+    <!-- 7. BITÁCORA -->
+    <section class="seccion" id="bitacora" aria-labelledby="titulo-bitacora">
+      <p class="comando" aria-hidden="true"><span class="prompt">$</span> cat bitacora.log</p>
+      <h2 id="titulo-bitacora">Bitácora</h2>
+
+      <ol class="capas capas--final">
+        <li class="capa">
+          <time class="capa__nombre" datetime="2026-12-22">22 de diciembre de 2026</time>
+          <span class="capa__texto">Instalé Proxmox, Debian y Docker.</span>
+        </li>
+        <li class="capa">
+          <time class="capa__nombre" datetime="2026-12-23">23 de diciembre de 2026</time>
+          <span class="capa__texto">Publiqué esta página e instalé AdGuard Home, Portainer y Oracle.</span>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 8. LO QUE VIENE -->
     <section class="seccion" id="lo-que-viene" aria-labelledby="titulo-viene">
       <p class="comando" aria-hidden="true"><span class="prompt">$</span> cat por-hacer.md</p>
       <h2 id="titulo-viene">Lo que viene</h2>
@@ -322,10 +415,11 @@
         <li>
           <span class="casilla" aria-hidden="true">[ ]</span>
           <div>
-            <h3>Más RAM <span class="sr-only">(pendiente)</span></h3>
+            <h3>Más RAM: de 8 a 16 GB <span class="sr-only">(pendiente)</span></h3>
             <p>
               Hoy todo comparte 8 GB. Con más memoria, las máquinas virtuales y los
-              contenedores tendrán más espacio para trabajar.
+              contenedores tendrán más espacio para trabajar. La necesito para usar la base
+              de datos con mis estudiantes el próximo año.
             </p>
           </div>
         </li>
@@ -341,6 +435,19 @@
               Quiero aprenderlo por dos razones: para bloquear páginas, que es justo lo que
               me motivó a empezar, y para aprender a configurar un cortafuegos desde cero.
             </p>
+            <p>
+              Voy a practicar en una <strong>red virtual aislada</strong>, separada de la red
+              de mi casa. Antes necesito más RAM, otra tarjeta de red y, creo, un switch.
+            </p>
+          </div>
+        </li>
+        <li>
+          <span class="casilla" aria-hidden="true">[ ]</span>
+          <div>
+            <h3>Un usuario por estudiante <span class="sr-only">(pendiente)</span></h3>
+            <p>
+              Quiero que cada estudiante entre a la base de datos con su propio usuario.
+            </p>
           </div>
         </li>
       </ul>
@@ -348,7 +455,7 @@
 
   </main>
 
-  <!-- 7. PIE -->
+  <!-- 9. PIE -->
   <footer class="pie" aria-labelledby="titulo-pie">
     <div class="pie__interior">
       <p class="comando" aria-hidden="true"><span class="prompt">$</span> whoami</p>

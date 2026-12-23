@@ -289,7 +289,7 @@ h2 {
   text-wrap: balance;
 }
 
-h3 {
+h3, h4 {
   margin: 0 0 0.6rem;
   color: var(--texto);
   font-size: 1.05em;
@@ -363,6 +363,7 @@ h3 {
 .specs dd { margin: 0; }
 
 .subtitulo { margin-bottom: 1rem; }
+.subtitulo--aparte { margin-top: 2.5rem; scroll-margin-top: 1rem; }
 .subtitulo .tenue { font-weight: 400; font-size: 0.9em; }
 
 .capas {
@@ -372,6 +373,8 @@ h3 {
   display: grid;
   gap: 0.5rem;
 }
+
+.capas--final { margin-bottom: 0; }
 
 .capa {
   display: grid;
@@ -397,6 +400,7 @@ h3 {
   border-radius: 6px;
 }
 .aviso p { margin: 0; }
+.aviso p + p { margin-top: 0.6rem; }
 .aviso strong { color: var(--acento); }
 
 /* ---------- 4. Cómo funciona ---------- */
@@ -465,7 +469,7 @@ h3 {
 .pasos p { margin: 0; }
 .pasos strong { color: var(--acento); }
 
-/* ---------- 5. Lo que salió mal ---------- */
+/* ---------- 6. Lo que salió mal ---------- */
 .registro {
   margin: 0 0 1.5rem;
   padding: 1.1rem 1.2rem;
@@ -500,7 +504,7 @@ h3 {
 
 .bloque strong { color: var(--acento); }
 
-/* ---------- 6. Lo que viene ---------- */
+/* ---------- 8. Lo que viene ---------- */
 .por-hacer {
   margin: 0;
   padding: 0;
@@ -528,7 +532,7 @@ h3 {
 
 .por-hacer div > p + p { margin-top: 0.6rem; }
 
-/* ---------- 7. Pie ---------- */
+/* ---------- 9. Pie ---------- */
 .pie {
   margin-top: 2rem;
   border-top: 1px solid var(--borde);
