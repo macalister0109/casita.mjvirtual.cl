@@ -1,0 +1,9 @@
+services:
+  casita:
+    image: nginx:alpine
+    container_name: casita
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    volumes:
+      - ./sitio:/usr/share/nginx/html:ro

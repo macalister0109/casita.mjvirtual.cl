@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Esta página vive en mi casa · Macarena</title>
+  <meta name="description" content="Cómo convertí un PC antiguo en un servidor casero con Proxmox, Debian y Docker. Esta página se sirve desde ese mismo equipo.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#050a06" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f3f0e4" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23050a06'/%3E%3Cpath d='M6 16 16 7l10 9v10H6z' fill='none' stroke='%2300e63a' stroke-width='2.5' stroke-linejoin='round'/%3E%3Cpath d='M12 21h8' stroke='%2300e63a' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="estilos.css">
+  <!-- Aplica el tema guardado antes de pintar, para evitar un parpadeo -->
+  <script src="tema-inicial.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="barra">
+    <span class="barra__marca" aria-hidden="true">casita<span class="tenue">.mjvirtual.cl</span></span>
+    <button class="boton-tema" type="button" hidden>
+      <span class="boton-tema__icono" aria-hidden="true">◐</span>
+      <span class="boton-tema__texto">Modo claro</span>
+    </button>
+  </header>
+
+  <main id="contenido">
+
+    <!-- 1. PORTADA -->
+    <section class="portada" aria-labelledby="titulo-portada">
+      <canvas class="lluvia" aria-hidden="true"></canvas>
+
+      <div class="terminal">
+        <div class="terminal__barra" aria-hidden="true">
+          <span class="punto"></span><span class="punto"></span><span class="punto"></span>
+          <span class="terminal__nombre">bienvenida.sh</span>
+        </div>
+
+        <div class="terminal__cuerpo">
+          <p class="comando" aria-hidden="true"><span class="prompt">$</span> ./bienvenida.sh</p>
+
+          <h1 id="titulo-portada">Esta página vive en mi casa<span class="cursor" aria-hidden="true"></span></h1>
+
+          <p class="bajada">
+            Cuando abriste esta página, tu pedido viajó por internet hasta un PC antiguo
+            que está en mi casa. Esta es la historia de cómo lo convertí en servidor:
+            lo que quería lograr, lo que salió mal y lo que aprendí.
+          </p>
+
+          <dl class="ficha" aria-label="Desde dónde se sirve esta página">
+            <div><dt>servido por</dt><dd>un HP ProDesk antiguo</dd></div>
+            <div><dt>cerebro</dt><dd>Intel i5 · 8 GB de RAM</dd></div>
+            <div><dt>corre</dt><dd>Proxmox · Debian · Docker</dd></div>
+          </dl>
+
+          <p class="seguir"><a href="#por-que">Sigue leyendo <span aria-hidden="true">↓</span></a></p>
+
+          <p class="firma">
+            Por <strong>Macarena</strong>, profe de Programación y desarrolladora ·
+            <a href="https://www.instagram.com/profeprogra0109/" rel="noopener noreferrer">@profeprogra0109<span class="sr-only"> en Instagram</span></a>
+          </p>
+        </div>
+      </div>
+
+      <button class="boton-lluvia" type="button" aria-pressed="false" hidden>
+        <span class="boton-lluvia__icono" aria-hidden="true">❚❚</span>
+        <span class="boton-lluvia__texto">Pausar animación</span>
+      </button>
+    </section>
+
+    <!-- 2. POR QUÉ LO HICE -->
+    <section class="seccion" id="por-que" aria-labelledby="titulo-por-que">
+      <p class="comando" aria-hidden="true"><span class="prompt">$</span> cat por-que.txt</p>
+      <h2 id="titulo-por-que">Por qué lo hice</h2>
+
+      <p class="intro">
+        Soy profesora de Programación en enseñanza media técnica y también desarrolladora.
+      </p>
+
+      <div class="bloques">
+        <article class="bloque">
+          <h3><span class="comentario" aria-hidden="true">// </span>El empujón</h3>
+          <p>
+            Veo que mis estudiantes pierden demasiado tiempo jugando. Eso me hizo querer
+            tomar acción con algo muy concreto y empezar a experimentar.
+          </p>
+        </article>
+
+        <article class="bloque">
+          <h3><span class="comentario" aria-hidden="true">// </span>Lo que quería poder hacer</h3>
+          <ul class="lista">
+            <li>Experimentar con <strong>bloqueos de páginas y juegos</strong>.</li>
+            <li>Tener mi <strong>propio almacenamiento</strong>.</li>
+            <li>
+              Crear <strong>máquinas virtuales</strong> (computadores simulados dentro de otro)
+              de forma más profesional: en vez de usar programas como VirtualBox en mi
+              computador, entrar a ellas desde la red.
+            </li>
+          </ul>
+        </article>
+
+        <article class="bloque">
+          <h3><span class="comentario" aria-hidden="true">// </span>Un poco de ambos</h3>
+          <p>
+            Tiene que ver con mis clases, porque es un dolor que tengo como profesora.
+            Pero también lo veo como un desafío personal.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. DE PC ANTIGUO A SERVIDOR -->
+    <section class="seccion" id="equipo" aria-labelledby="titulo-equipo">
+      <p class="comando" aria-hidden="true"><span class="prompt">$</span> ./info-equipo</p>
+      <h2 id="titulo-equipo">De PC antiguo a servidor</h2>
+
+      <p class="intro">
+        No compré un servidor: reutilicé un PC de escritorio antiguo y le cambié el propósito.
+        Así se ve por dentro, en capas.
+      </p>
+
+      <div class="ficha-equipo">
+        <pre class="ascii" aria-hidden="true">
+ ┌────────────┐
+ │ ▀▀▀▀▀▀▀▀▀▀ │
+ │ ────────── │
+ │ ────────── │
+ │          ● │
+ │            │
+ │            │
+ │  ▄▄▄▄▄▄▄▄  │
+ └────────────┘</pre>
+        <dl class="specs" aria-label="Ficha del equipo">
+          <div><dt>equipo</dt><dd>HP ProDesk (antiguo)</dd></div>
+          <div><dt>procesador</dt><dd>Intel i5</dd></div>
+          <div><dt>memoria</dt><dd>8 GB de RAM</dd></div>
+          <div><dt>base</dt><dd>Proxmox</dd></div>
+          <div><dt>sistema</dt><dd>Debian</dd></div>
+          <div><dt>aplicaciones</dt><dd>Docker</dd></div>
+        </dl>
+      </div>
+
+      <h3 class="subtitulo">Cómo se apilan las piezas <span class="tenue">(de arriba hacia abajo)</span></h3>
+      <ol class="capas">
+        <li class="capa">
+          <span class="capa__nombre">Docker</span>
+          <span class="capa__texto">Cajas livianas, llamadas <em>contenedores</em>, donde cada programa corre por separado. Esta página vive en una de ellas.</span>
+        </li>
+        <li class="capa">
+          <span class="capa__nombre">Debian</span>
+          <span class="capa__texto">Un sistema operativo Linux, estable y gratuito. Corre como máquina virtual dentro de Proxmox, y ahí está instalado Docker.</span>
+        </li>
+        <li class="capa">
+          <span class="capa__nombre">Proxmox</span>
+          <span class="capa__texto">Convierte el PC en anfitrión de máquinas virtuales: puedo crearlas, encenderlas y apagarlas desde el navegador, sin estar frente al equipo.</span>
+        </li>
+        <li class="capa capa--fierro">
+          <span class="capa__nombre">HP ProDesk</span>
+          <span class="capa__texto">El «fierro»: el PC físico, con un Intel i5 y 8 GB de RAM.</span>
+        </li>
+      </ol>
+
+      <div class="aviso" role="note">
+        <h3><span class="comentario" aria-hidden="true">// </span>El límite: 8 GB para todo</h3>
+        <p>
+          La RAM es el espacio de trabajo del computador. Aquí todo comparte esos 8 GB:
+          Proxmox, cada máquina virtual y los contenedores. Cada máquina virtual necesita
+          su propia porción de memoria, así que el espacio se acaba rápido si enciendo
+          varias a la vez. Por eso lo primero en mi lista es <a href="#lo-que-viene"><strong>más RAM</strong></a>.
+        </p>
+      </div>
+    </section>
+
+    <!-- 4. CÓMO FUNCIONA -->
+    <section class="seccion" id="como-funciona" aria-labelledby="titulo-como">
+      <p class="comando" aria-hidden="true"><span class="prompt">$</span> traceroute casita.mjvirtual.cl</p>
+      <h2 id="titulo-como">Cómo llega esta página hasta ti</h2>
+
+      <p class="intro">
+        Entre tu pantalla y mi casa hay un camino de cuatro pasos. No necesitas saber de
+        redes para seguirlo.
+      </p>
+
+      <div class="ruta">
+        <figure class="diagrama">
+          <svg viewBox="0 0 300 520" role="img" aria-labelledby="diag-titulo diag-desc">
+            <title id="diag-titulo">Diagrama del camino de una visita</title>
+            <desc id="diag-desc">
+              Tu celular o computador se conecta por internet a un VPS, un servidor arrendado.
+              El VPS envía la visita por un túnel privado hasta el servidor que está dentro de mi casa,
+              y la página vuelve por el mismo camino.
+            </desc>
+
+            <!-- Paquete en movimiento (queda detrás de las cajas) -->
+            <circle class="diag-paquete" r="6" cx="0" cy="0">
+              <animateMotion dur="3.2s" repeatCount="indefinite" path="M150,80 L150,390"/>
+            </circle>
+
+            <!-- Internet -->
+            <line class="diag-linea" x1="150" y1="80" x2="150" y2="150"/>
+            <text class="diag-etiqueta" x="164" y="120">internet</text>
+
+            <!-- Túnel privado -->
+            <line class="diag-tunel" x1="138" y1="220" x2="138" y2="390"/>
+            <line class="diag-tunel" x1="162" y1="220" x2="162" y2="390"/>
+            <text class="diag-etiqueta" x="176" y="262">túnel</text>
+            <text class="diag-etiqueta" x="176" y="280">privado</text>
+
+            <!-- Casa -->
+            <polyline class="diag-casa" points="22,352 150,286 278,352"/>
+            <rect class="diag-casa" x="34" y="346" width="232" height="164"/>
+            <text class="diag-etiqueta diag-centro" x="150" y="496">mi casa</text>
+
+            <!-- Cajas -->
+            <rect class="diag-caja" x="40" y="10" width="220" height="70" rx="6"/>
+            <text class="diag-nombre diag-centro" x="150" y="40">TÚ</text>
+            <text class="diag-sub diag-centro" x="150" y="63">tu celular o computador</text>
+
+            <rect class="diag-caja" x="40" y="150" width="220" height="70" rx="6"/>
+            <text class="diag-nombre diag-centro" x="150" y="180">VPS</text>
+            <text class="diag-sub diag-centro" x="150" y="203">servidor arrendado</text>
+
+            <rect class="diag-caja diag-caja--casa" x="56" y="390" width="188" height="76" rx="6"/>
+            <text class="diag-nombre diag-centro" x="150" y="421">SERVIDOR</text>
+            <text class="diag-sub diag-centro" x="150" y="446">el HP ProDesk</text>
+          </svg>
+        </figure>
+
+        <ol class="pasos">
+          <li>
+            <h3>Tú</h3>
+            <p>Escribes <strong>casita.mjvirtual.cl</strong> en tu navegador o tocas un enlace. Tu equipo sale a internet a buscar la página.</p>
+          </li>
+          <li>
+            <h3>El VPS</h3>
+            <p>Tu visita no llega directo a mi casa. Llega primero a un <strong>VPS</strong>: un servidor pequeño que arriendo en internet y que funciona como portería.</p>
+          </li>
+          <li>
+            <h3>El túnel privado</h3>
+            <p>El VPS y mi casa están unidos por un <strong>túnel privado</strong>, una conexión reservada entre los dos. Por ahí el VPS le pasa tu visita al servidor.</p>
+          </li>
+          <li>
+            <h3>El servidor en casa</h3>
+            <p>El HP ProDesk recibe la visita, la página sale del contenedor de Docker y vuelve a ti por el mismo camino, al revés.</p>
+          </li>
+        </ol>
+      </div>
+
+      <div class="aviso" role="note">
+        <h3><span class="comentario" aria-hidden="true">// </span>Lo bueno de este esquema</h3>
+        <p>
+          Quien visita la página nunca se conecta directamente a mi casa: solo habla con el VPS.
+          Mi casa queda detrás, y el único camino hacia ella es el túnel.
+        </p>
+      </div>
+    </section>
+
+    <!-- 5. LO QUE SALIÓ MAL -->
+    <section class="seccion" id="que-salio-mal" aria-labelledby="titulo-mal">
+      <p class="comando" aria-hidden="true"><span class="prompt">$</span> cat bitacora-del-error.log</p>
+      <h2 id="titulo-mal">Lo que salió mal (y qué aprendí)</h2>
+
+      <p class="intro">
+        No todo funcionó a la primera. Este fue el tropiezo más importante, contado como
+        lo mostraría la pantalla de arranque de un servidor.
+      </p>
+
+      <ol class="registro">
+        <li>
+          <span class="estado estado--ok"><span aria-hidden="true">[ </span>OK<span aria-hidden="true"> ]</span></span>
+          <span>Terminé la instalación de Proxmox.</span>
+        </li>
+        <li>
+          <span class="estado estado--ojo"><span aria-hidden="true">[ </span>OJO<span aria-hidden="true"> ]</span></span>
+          <span>Apagué el equipo a la rápida para cambiarlo de lugar.</span>
+        </li>
+        <li>
+          <span class="estado estado--falla"><span aria-hidden="true">[ </span>FALLA<span aria-hidden="true"> ]</span></span>
+          <span>Cuando ordené el escritorio y lo volví a encender, algo falló: no podía entrar al panel de Proxmox.</span>
+        </li>
+        <li>
+          <span class="estado estado--info"><span aria-hidden="true">[ </span>INFO<span aria-hidden="true"> ]</span></span>
+          <span>Vi que había problemas y busqué una solución. El culpable: el certificado del panel se había dañado.</span>
+        </li>
+        <li>
+          <span class="estado estado--ok"><span aria-hidden="true">[ </span>OK<span aria-hidden="true"> ]</span></span>
+          <span>Regeneré el certificado y el panel volvió a funcionar.</span>
+        </li>
+      </ol>
+
+      <p class="nota">
+        <strong>¿Qué es un certificado?</strong> Es como el carnet de identidad del panel:
+        el navegador lo revisa para confiar en la conexión. Si está dañado, el panel no abre.
+      </p>
+
+      <div class="bloques bloques--dos">
+        <article class="bloque">
+          <h3><span class="comentario" aria-hidden="true">// </span>Lo que aprendí</h3>
+          <p>
+            Un servidor no se apaga apresuradamente. <strong>Nunca.</strong> Si se corta
+            mientras está trabajando, algo puede quedar dañado, como me pasó con el certificado.
+          </p>
+        </article>
+        <article class="bloque">
+          <h3><span class="comentario" aria-hidden="true">// </span>Lo que sentí</h3>
+          <p>
+            Solo curiosidad. Hoy es más fácil averiguar qué pasa cuando aparece un error.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6. LO QUE VIENE -->
+    <section class="seccion" id="lo-que-viene" aria-labelledby="titulo-viene">
+      <p class="comando" aria-hidden="true"><span class="prompt">$</span> cat por-hacer.md</p>
+      <h2 id="titulo-viene">Lo que viene</h2>
+
+      <p class="intro">La casita sigue en construcción. Esto es lo próximo en mi lista:</p>
+
+      <ul class="por-hacer">
+        <li>
+          <span class="casilla" aria-hidden="true">[ ]</span>
+          <div>
+            <h3>Más RAM <span class="sr-only">(pendiente)</span></h3>
+            <p>
+              Hoy todo comparte 8 GB. Con más memoria, las máquinas virtuales y los
+              contenedores tendrán más espacio para trabajar.
+            </p>
+          </div>
+        </li>
+        <li>
+          <span class="casilla" aria-hidden="true">[ ]</span>
+          <div>
+            <h3>Aprender OPNsense <span class="sr-only">(pendiente)</span></h3>
+            <p>
+              OPNsense es un sistema gratuito para armar un <strong>cortafuegos</strong>:
+              el guardián que decide qué entra y qué sale de una red.
+            </p>
+            <p>
+              Quiero aprenderlo por dos razones: para bloquear páginas, que es justo lo que
+              me motivó a empezar, y para aprender a configurar un cortafuegos desde cero.
+            </p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+  </main>
+
+  <!-- 7. PIE -->
+  <footer class="pie" aria-labelledby="titulo-pie">
+    <div class="pie__interior">
+      <p class="comando" aria-hidden="true"><span class="prompt">$</span> whoami</p>
+      <h2 id="titulo-pie" class="pie__titulo">Macarena</h2>
+      <p class="pie__bajada">Profe de Programación y desarrolladora. Si te gustó el proyecto o quieres conversar, encuéntrame aquí:</p>
+
+      <ul class="contacto">
+        <li>
+          <a href="https://www.instagram.com/profeprogra0109/" rel="me noopener noreferrer">
+            <span class="contacto__red">Instagram</span>
+            <span class="contacto__usuario">@profeprogra0109</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/macalister0109" rel="me noopener noreferrer">
+            <span class="contacto__red">GitHub</span>
+            <span class="contacto__usuario">macalister0109</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.linkedin.com/in/mjamett/" rel="me noopener noreferrer">
+            <span class="contacto__red">LinkedIn</span>
+            <span class="contacto__usuario">mjamett</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="pie__final">
+        <p>Servida desde mi casa · sin cookies ni rastreadores · 2026</p>
+        <p><a href="#contenido">Volver arriba <span aria-hidden="true">↑</span></a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
