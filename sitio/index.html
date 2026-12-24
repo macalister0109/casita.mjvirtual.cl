@@ -136,7 +136,7 @@
           <div><dt>equipo</dt><dd>HP ProDesk (antiguo)</dd></div>
           <div><dt>procesador</dt><dd>Intel i5</dd></div>
           <div><dt>memoria</dt><dd>12 GB de RAM (partió con 8)</dd></div>
-          <div><dt>discos</dt><dd>un SSD para el sistema y otro para respaldos</dd></div>
+          <div><dt>discos</dt><dd>un SSD para el sistema y un disco duro mecánico para respaldos</dd></div>
           <div><dt>base</dt><dd>Proxmox</dd></div>
           <div><dt>sistema</dt><dd>Debian</dd></div>
           <div><dt>aplicaciones</dt><dd>Docker</dd></div>
@@ -290,16 +290,6 @@
         </article>
 
         <article class="bloque">
-          <h3><span class="comentario" aria-hidden="true">// </span>Una base de datos para practicar</h3>
-          <p>
-            Instalé <strong>Oracle Database Free</strong> en Docker con el modelo HR, una empresa
-            de ejemplo con empleados y departamentos. La idea es usarla con mis estudiantes sin
-            instalar la base de datos PC por PC: basta con conectarse desde SQL Developer.
-            Yo también la uso para practicar.
-          </p>
-        </article>
-
-        <article class="bloque">
           <h3><span class="comentario" aria-hidden="true">// </span>Bloqueo de sitios</h3>
           <p>
             Uso <strong>AdGuard Home</strong>, un filtro que corta el acceso a los sitios que yo
@@ -321,6 +311,48 @@
           <p>
             Hago respaldos completos del servidor en un <strong>segundo disco</strong>. Llegar a
             eso tuvo <a href="#otros-tropiezos">su propio tropiezo</a>.
+          </p>
+        </article>
+
+        <article class="bloque">
+          <h3><span class="comentario" aria-hidden="true">// </span>Una base de datos para practicar</h3>
+          <p>
+            Instalé <strong>Oracle Database Free</strong> en Docker con el modelo HR, una empresa
+            de ejemplo con empleados y departamentos. Ya creé <strong>25 usuarios</strong>, uno
+            por estudiante. Cada uno tiene su propia copia completa de HR: puede consultar,
+            modificar y hasta borrar tablas sin afectar a los demás.
+          </p>
+          <p>
+            Si alguien deja la escoba, con un comando devuelvo solo su copia «a fábrica».
+          </p>
+          <p>
+            Ya no hay que instalar Oracle PC por PC: solo se configura la conexión en SQL
+            Developer. Desde fuera de mi casa solo se puede entrar desde redes que yo autorizo.
+            Yo también la uso para practicar.
+          </p>
+          <p>
+            <strong>Cómo va:</strong> lo probé desde mi casa pasando por internet. Falta probarlo
+            en el laboratorio y con todo el curso conectado a la vez.
+          </p>
+        </article>
+
+        <article class="bloque">
+          <h3><span class="comentario" aria-hidden="true">// </span>Romper sin miedo</h3>
+          <p>
+            Las máquinas virtuales de clases se echaban a perder seguido, y con Oracle algunos
+            estudiantes no pasaban de la instalación, así que no alcanzaban a practicar.
+          </p>
+          <p>
+            Primero pensé en máquinas virtuales que volvieran a cero al encenderlas. Después
+            entendí que para Oracle bastaba con una sola base de datos y una copia de HR para
+            cada uno.
+          </p>
+          <p>
+            Para probarlo, borré una tabla a propósito, restablecí el usuario y la tabla volvió
+            con sus 10 filas.
+          </p>
+          <p>
+            Equivocarse es parte de aprender, y ahora arreglarlo toma <strong>un comando</strong>.
           </p>
         </article>
       </div>
@@ -394,7 +426,7 @@
 
       <p class="intro">
         No todo funcionó a la primera. Este fue el tropiezo más importante, contado como
-        lo mostraría la pantalla de arranque de un servidor. Más abajo hay otros tres.
+        lo mostraría la pantalla de arranque de un servidor. Más abajo hay otros cuatro.
       </p>
 
       <ol class="registro">
@@ -441,7 +473,7 @@
         </article>
       </div>
 
-      <h3 class="subtitulo subtitulo--aparte" id="otros-tropiezos">Otros tres tropiezos</h3>
+      <h3 class="subtitulo subtitulo--aparte" id="otros-tropiezos">Otros cuatro tropiezos</h3>
       <div class="bloques bloques--dos">
         <article class="bloque">
           <h4><span class="comentario" aria-hidden="true">// </span>El respaldo en el mismo disco</h4>
@@ -464,6 +496,15 @@
             solo un aviso de que la memoria había cambiado: bastaba con presionar F1.
           </p>
         </article>
+        <article class="bloque">
+          <h4><span class="comentario" aria-hidden="true">// </span>Una palabra de más</h4>
+          <p>
+            Al configurar el puente en el VPS, pegué una palabra de más en un archivo y repetí
+            una línea. <strong>Nginx</strong>, el programa que atiende mis sitios, revisó la
+            configuración, encontró los errores y no la aplicó, así que mis otros sitios siguieron
+            funcionando. Aprendí a siempre probar la configuración antes de aplicarla.
+          </p>
+        </article>
       </div>
     </section>
 
@@ -483,7 +524,7 @@
         </li>
         <li class="capa">
           <time class="capa__nombre" datetime="2026-12-24">24 de diciembre de 2026</time>
-          <span class="capa__texto">Sumé más memoria y llegó el <a href="#otaku">habitante otaku</a>.</span>
+          <span class="capa__texto">Sumé más memoria y llegó el <a href="#otaku">habitante otaku</a>. Además, 25 usuarios de Oracle, cada uno con su propio HR, y conexión desde fuera de casa.</span>
         </li>
       </ol>
     </section>
@@ -525,10 +566,19 @@
         <li>
           <span class="casilla" aria-hidden="true">[ ]</span>
           <div>
-            <h3>Un usuario por estudiante <span class="sr-only">(pendiente)</span></h3>
+            <h3>Probar Oracle en el laboratorio <span class="sr-only">(pendiente)</span></h3>
             <p>
-              Quiero que cada estudiante entre a la base de datos con su propio usuario, para
-              que trabajen de forma ordenada y sin pisarse las tablas entre ellos.
+              Primero desde un PC, después con varios y al final con todo el curso.
+            </p>
+          </div>
+        </li>
+        <li>
+          <span class="casilla" aria-hidden="true">[ ]</span>
+          <div>
+            <h3>Un cortafuegos para el laboratorio <span class="sr-only">(pendiente)</span></h3>
+            <p>
+              Quiero presentarlo como proyecto en mi colegio, para reducir distracciones y
+              contenido inapropiado. Es una propuesta: todavía no está aprobada ni instalada.
             </p>
           </div>
         </li>

@@ -37,7 +37,8 @@ Necesitas Docker Desktop abierto. Desde la carpeta del proyecto:
 docker compose up -d
 ```
 
-Luego abre <http://localhost:8080>.
+Luego abre `http://localhost:PUERTO`, cambiando `PUERTO` por el que aparece en
+`compose.yml`.
 
 Los cambios que hagas en `sitio/` se ven al recargar la página (F5); no hace
 falta reiniciar el contenedor.
@@ -77,13 +78,14 @@ casa; el VPS se encarga de recibir las visitas y enviarlas por el túnel.
 3. **Comprobar que responde**, desde el mismo servidor:
 
    ```bash
-   curl -I http://localhost:8080
+   curl -I http://localhost:PUERTO   # el puerto definido en compose.yml
    ```
 
    Debe responder `HTTP/1.1 200 OK`.
 
 4. **Conectar el dominio:** en el VPS, el sitio `casita.mjvirtual.cl` debe
-   apuntar, a través del túnel, al puerto 8080 del servidor de casa.
+   apuntar, a través del túnel, al contenedor del servidor de casa. Antes de
+   aplicar un cambio en nginx, siempre prueba la configuración.
 
 5. **Revisar desde fuera:** abre <https://casita.mjvirtual.cl> desde el
    celular usando datos móviles (no el wifi de la casa), para confirmar que
@@ -107,6 +109,9 @@ docker compose logs -f   # ver las visitas y errores en vivo (Ctrl+C para salir)
 
 ## Antes de publicar cambios
 
-La página no debe mostrar direcciones IP, puertos, nombres internos de
-equipos, usuarios, versiones exactas ni datos del colegio o de estudiantes.
+La página no debe mostrar direcciones IP, puertos, direcciones de conexión,
+nombres internos de equipos, usuarios, contraseñas (ni pistas sobre ellas),
+versiones exactas, cómo se filtran las redes autorizadas ni datos que
+identifiquen al colegio, al curso o a estudiantes. En `sitio/` tampoco van
+scripts de administración, archivos de claves ni configuraciones.
 Revisa eso cada vez que edites el contenido.

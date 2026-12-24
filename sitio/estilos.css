@@ -313,6 +313,7 @@ h3, h4 {
   background: rgba(var(--lluvia-color), 0.04);
 }
 .bloque p { margin: 0; }
+.bloque p + p { margin-top: 0.6rem; }
 
 .lista {
   margin: 0;
