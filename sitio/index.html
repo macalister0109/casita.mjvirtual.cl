@@ -50,7 +50,7 @@
 
           <dl class="ficha" aria-label="Desde dónde se sirve esta página">
             <div><dt>servido por</dt><dd>un HP ProDesk antiguo</dd></div>
-            <div><dt>cerebro</dt><dd>Intel i5 · 8 GB de RAM</dd></div>
+            <div><dt>cerebro</dt><dd>Intel i5 · 12 GB de RAM</dd></div>
             <div><dt>corre</dt><dd>Proxmox · Debian · Docker</dd></div>
           </dl>
 
@@ -135,7 +135,8 @@
         <dl class="specs" aria-label="Ficha del equipo">
           <div><dt>equipo</dt><dd>HP ProDesk (antiguo)</dd></div>
           <div><dt>procesador</dt><dd>Intel i5</dd></div>
-          <div><dt>memoria</dt><dd>8 GB de RAM</dd></div>
+          <div><dt>memoria</dt><dd>12 GB de RAM (partió con 8)</dd></div>
+          <div><dt>discos</dt><dd>un SSD para el sistema y otro para respaldos</dd></div>
           <div><dt>base</dt><dd>Proxmox</dd></div>
           <div><dt>sistema</dt><dd>Debian</dd></div>
           <div><dt>aplicaciones</dt><dd>Docker</dd></div>
@@ -158,17 +159,17 @@
         </li>
         <li class="capa capa--fierro">
           <span class="capa__nombre">HP ProDesk</span>
-          <span class="capa__texto">El «fierro»: el PC físico, con un Intel i5 y 8 GB de RAM.</span>
+          <span class="capa__texto">El «fierro»: el PC físico, con un Intel i5 y 12 GB de RAM.</span>
         </li>
       </ol>
 
       <div class="aviso" role="note">
-        <h3><span class="comentario" aria-hidden="true">// </span>El límite: 8 GB para todo</h3>
+        <h3><span class="comentario" aria-hidden="true">// </span>El límite: 12 GB para todo</h3>
         <p>
-          La RAM es el espacio de trabajo del computador. Aquí todo comparte esos 8 GB:
-          Proxmox, cada máquina virtual y los contenedores. Cada máquina virtual necesita
-          su propia porción de memoria, así que el espacio se acaba rápido si enciendo
-          varias a la vez. Por eso lo primero en mi lista es <a href="#lo-que-viene"><strong>más RAM</strong></a>.
+          La RAM es el espacio de trabajo del computador. Aquí todo comparte esos 12 GB:
+          Proxmox, cada máquina virtual y los contenedores. El equipo partió con 8, y sumé un
+          módulo que tenía guardado, gratis. Cada máquina virtual necesita su propia porción
+          de memoria, así que el espacio se acaba rápido si enciendo varias a la vez.
         </p>
       </div>
     </section>
@@ -271,6 +272,15 @@
         La casita ya tiene habitantes. Esto es lo que está instalado y para qué lo uso.
       </p>
 
+      <article class="bloque bloque--nuevo">
+        <p class="insignia">Nuevo</p>
+        <h3><span class="comentario" aria-hidden="true">// </span>El habitante otaku</h3>
+        <p>
+          <strong>Navidrome</strong> es mi «Spotify propio», con 2.157 canciones de anime en
+          9,4 GB que junté durante años. <a href="#otaku">Conoce al habitante otaku</a>.
+        </p>
+      </article>
+
       <div class="bloques bloques--dos">
         <article class="bloque">
           <h3><span class="comentario" aria-hidden="true">// </span>Esta página</h3>
@@ -285,6 +295,7 @@
             Instalé <strong>Oracle Database Free</strong> en Docker con el modelo HR, una empresa
             de ejemplo con empleados y departamentos. La idea es usarla con mis estudiantes sin
             instalar la base de datos PC por PC: basta con conectarse desde SQL Developer.
+            Yo también la uso para practicar.
           </p>
         </article>
 
@@ -315,14 +326,75 @@
       </div>
     </section>
 
-    <!-- 6. LO QUE SALIÓ MAL -->
+    <!-- 6. EL HABITANTE OTAKU -->
+    <section class="seccion" id="otaku" aria-labelledby="titulo-otaku">
+      <p class="comando" aria-hidden="true"><span class="prompt">$</span> ./habitante-otaku --con-audifonos</p>
+      <h2 id="titulo-otaku">El habitante otaku</h2>
+
+      <div class="otaku-portada">
+        <svg class="casita-audifonos" viewBox="0 0 200 165" role="img" aria-labelledby="casita-titulo">
+          <title id="casita-titulo">Una casita sonriente con audífonos, rodeada de notas musicales</title>
+          <!-- Casita -->
+          <path class="casita-linea casita-relleno" d="M64,82 V150 H136 V82"/>
+          <path class="casita-linea casita-relleno" d="M56,86 100,46 144,86 Z"/>
+          <path class="casita-linea" d="M78,107 q6,-8 12,0 M110,107 q6,-8 12,0 M90,122 q10,10 20,0"/>
+          <!-- Audífonos -->
+          <path class="casita-linea casita-banda" d="M46,98 V94 A54,70 0 0 1 154,94 V98"/>
+          <rect class="casita-copa" x="35" y="94" width="22" height="36" rx="8"/>
+          <rect class="casita-copa" x="143" y="94" width="22" height="36" rx="8"/>
+          <!-- Notas -->
+          <path class="casita-linea" d="M20,62 V38 L36,34 V58"/>
+          <ellipse class="casita-copa" cx="15.5" cy="62" rx="5" ry="4"/>
+          <ellipse class="casita-copa" cx="31.5" cy="58" rx="5" ry="4"/>
+          <path class="casita-linea" d="M178,50 V24 q2,8 10,10"/>
+          <ellipse class="casita-copa" cx="173.5" cy="50" rx="5" ry="4"/>
+        </svg>
+        <p class="intro">
+          Llegó el 24 de diciembre, con audífonos y 2.157 canciones de anime.
+        </p>
+      </div>
+
+      <div class="bloques bloques--dos">
+        <article class="bloque">
+          <h3><span class="comentario" aria-hidden="true">// </span>Mi «Spotify propio»</h3>
+          <p>
+            Se llama <strong>Navidrome</strong> y corre en el servidor de mi casa. Junté esta
+            música durante años, y muchas canciones ya no están en los servicios comerciales.
+            Las escucho desde el celular, también fuera de casa.
+          </p>
+        </article>
+
+        <article class="bloque">
+          <h3><span class="comentario" aria-hidden="true">// </span>Mis favoritos de vieja escuela</h3>
+          <ul class="lista">
+            <li>Remi</li>
+            <li>La Rosa de Versalles</li>
+            <li>Sailor Moon</li>
+            <li>Slam Dunk</li>
+            <li>Captain Tsubasa</li>
+            <li>Marmalade Boy</li>
+          </ul>
+        </article>
+
+        <article class="bloque">
+          <h3><span class="comentario" aria-hidden="true">// </span>Para mis estudiantes</h3>
+          <p>También quiero que esta página me acerque a ustedes.</p>
+        </article>
+      </div>
+
+      <blockquote class="frase">
+        <p>Los adultos también fuimos niños y jóvenes, y disfrutamos las mismas cosas que ellos, solo que son diferentes.</p>
+      </blockquote>
+    </section>
+
+    <!-- 7. LO QUE SALIÓ MAL -->
     <section class="seccion" id="que-salio-mal" aria-labelledby="titulo-mal">
       <p class="comando" aria-hidden="true"><span class="prompt">$</span> cat bitacora-del-error.log</p>
       <h2 id="titulo-mal">Lo que salió mal (y qué aprendí)</h2>
 
       <p class="intro">
         No todo funcionó a la primera. Este fue el tropiezo más importante, contado como
-        lo mostraría la pantalla de arranque de un servidor. Más abajo hay otros dos.
+        lo mostraría la pantalla de arranque de un servidor. Más abajo hay otros tres.
       </p>
 
       <ol class="registro">
@@ -369,7 +441,7 @@
         </article>
       </div>
 
-      <h3 class="subtitulo subtitulo--aparte" id="otros-tropiezos">Otros dos tropiezos</h3>
+      <h3 class="subtitulo subtitulo--aparte" id="otros-tropiezos">Otros tres tropiezos</h3>
       <div class="bloques bloques--dos">
         <article class="bloque">
           <h4><span class="comentario" aria-hidden="true">// </span>El respaldo en el mismo disco</h4>
@@ -385,10 +457,17 @@
             lo uso, y sus datos se mantienen.
           </p>
         </article>
+        <article class="bloque">
+          <h4><span class="comentario" aria-hidden="true">// </span>El susto de la memoria</h4>
+          <p>
+            Al poner la RAM apareció <strong>«164-Memory Size Error»</strong> y me asusté. Era
+            solo un aviso de que la memoria había cambiado: bastaba con presionar F1.
+          </p>
+        </article>
       </div>
     </section>
 
-    <!-- 7. BITÁCORA -->
+    <!-- 8. BITÁCORA -->
     <section class="seccion" id="bitacora" aria-labelledby="titulo-bitacora">
       <p class="comando" aria-hidden="true"><span class="prompt">$</span> cat bitacora.log</p>
       <h2 id="titulo-bitacora">Bitácora</h2>
@@ -402,10 +481,14 @@
           <time class="capa__nombre" datetime="2026-12-23">23 de diciembre de 2026</time>
           <span class="capa__texto">Publiqué esta página e instalé AdGuard Home, Portainer y Oracle.</span>
         </li>
+        <li class="capa">
+          <time class="capa__nombre" datetime="2026-12-24">24 de diciembre de 2026</time>
+          <span class="capa__texto">Sumé más memoria y llegó el <a href="#otaku">habitante otaku</a>.</span>
+        </li>
       </ol>
     </section>
 
-    <!-- 8. LO QUE VIENE -->
+    <!-- 9. LO QUE VIENE -->
     <section class="seccion" id="lo-que-viene" aria-labelledby="titulo-viene">
       <p class="comando" aria-hidden="true"><span class="prompt">$</span> cat por-hacer.md</p>
       <h2 id="titulo-viene">Lo que viene</h2>
@@ -416,11 +499,10 @@
         <li>
           <span class="casilla" aria-hidden="true">[ ]</span>
           <div>
-            <h3>Más RAM: de 8 a 16 GB <span class="sr-only">(pendiente)</span></h3>
+            <h3>Un SSD para música y videos <span class="sr-only">(pendiente)</span></h3>
             <p>
-              Hoy todo comparte 8 GB. Con más memoria, las máquinas virtuales y los
-              contenedores tendrán más espacio para trabajar. La necesito para usar la base
-              de datos con mis estudiantes el próximo año.
+              Quiero sumar un disco para guardarlos y un servidor de video con
+              <strong>Jellyfin</strong>.
             </p>
           </div>
         </li>
@@ -434,7 +516,7 @@
               configurarlo desde cero.
             </p>
             <p>
-              Practicaré en una <strong>red virtual aislada</strong>. Antes necesito más RAM,
+              Practicaré en una <strong>red virtual aislada</strong>. Antes necesito
               otra tarjeta de red y, creo, un switch.
             </p>
           </div>
@@ -449,12 +531,19 @@
             </p>
           </div>
         </li>
+        <li>
+          <span class="casilla" aria-hidden="true">[ ]</span>
+          <div>
+            <h3>Una actividad con la playlist de mi curso <span class="sr-only">(pendiente)</span></h3>
+            <p>Quiero convertirla en una actividad de base de datos.</p>
+          </div>
+        </li>
       </ul>
     </section>
 
   </main>
 
-  <!-- 9. PIE -->
+  <!-- 10. PIE -->
   <footer class="pie" aria-labelledby="titulo-pie">
     <div class="pie__interior">
       <p class="comando" aria-hidden="true"><span class="prompt">$</span> whoami</p>

@@ -469,7 +469,54 @@ h3, h4 {
 .pasos p { margin: 0; }
 .pasos strong { color: var(--acento); }
 
-/* ---------- 6. Lo que salió mal ---------- */
+/* ---------- 5 y 6. El habitante otaku ---------- */
+.bloque--nuevo {
+  margin-bottom: 1rem;
+  border: 2px solid var(--acento);
+  background: rgba(var(--lluvia-color), 0.12);
+}
+.bloque .insignia {
+  display: inline-block;
+  margin: 0 0 0.6rem;
+  padding: 0.1rem 0.6rem;
+  border-radius: 3px;
+  background: var(--acento);
+  color: var(--fondo);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.otaku-portada {
+  display: grid;
+  gap: 1.25rem;
+  justify-items: center;
+  margin-bottom: 2rem;
+}
+.otaku-portada .intro { margin: 0; }
+
+.casita-audifonos { display: block; width: 100%; max-width: 14rem; height: auto; }
+.casita-linea {
+  fill: none;
+  stroke: var(--acento);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.casita-relleno { fill: var(--fondo); }
+.casita-banda { stroke-width: 6; }
+.casita-copa { fill: var(--acento); }
+
+.frase {
+  margin: 2rem 0 0;
+  padding: 0.5rem 0 0.5rem 1.25rem;
+  border-left: 4px solid var(--acento);
+  font-size: 1.15em;
+}
+.frase p { margin: 0; }
+.frase p::before { content: "«"; }
+.frase p::after { content: "»"; }
+
+/* ---------- 7. Lo que salió mal ---------- */
 .registro {
   margin: 0 0 1.5rem;
   padding: 1.1rem 1.2rem;
@@ -504,7 +551,7 @@ h3, h4 {
 
 .bloque strong { color: var(--acento); }
 
-/* ---------- 8. Lo que viene ---------- */
+/* ---------- 9. Lo que viene ---------- */
 .por-hacer {
   margin: 0;
   padding: 0;
@@ -532,7 +579,7 @@ h3, h4 {
 
 .por-hacer div > p + p { margin-top: 0.6rem; }
 
-/* ---------- 9. Pie ---------- */
+/* ---------- 10. Pie ---------- */
 .pie {
   margin-top: 2rem;
   border-top: 1px solid var(--borde);
@@ -606,6 +653,7 @@ h3, h4 {
   .capa { grid-template-columns: 8.5em 1fr; gap: 1rem; align-items: baseline; }
   .ruta { grid-template-columns: 17rem 1fr; gap: 3rem; align-items: center; }
   .bloques--dos .bloque:nth-child(2) { grid-row: auto; grid-column: auto; }
+  .otaku-portada { grid-template-columns: 14rem 1fr; gap: 2.5rem; align-items: center; justify-items: start; }
   .por-hacer { grid-template-columns: 1fr 1fr; }
   /* Si la última tarjeta queda sola en su fila, ocupa todo el ancho */
   .bloques--dos .bloque:last-child:nth-child(odd),
