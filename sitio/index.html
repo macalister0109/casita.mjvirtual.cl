@@ -50,7 +50,7 @@
 
           <dl class="ficha" aria-label="Desde dónde se sirve esta página">
             <div><dt>servido por</dt><dd>un HP ProDesk antiguo</dd></div>
-            <div><dt>cerebro</dt><dd>Intel i5 · 12 GB de RAM</dd></div>
+            <div><dt>cerebro</dt><dd>Intel i5 · 16 GB de RAM</dd></div>
             <div><dt>corre</dt><dd>Proxmox · Debian · Docker</dd></div>
           </dl>
 
@@ -122,21 +122,32 @@
       </p>
 
       <div class="ficha-equipo">
-        <pre class="ascii" aria-hidden="true">
- ┌────────────┐
- │ ▀▀▀▀▀▀▀▀▀▀ │
- │ ────────── │
- │ ────────── │
- │          ● │
- │            │
- │            │
- │  ▄▄▄▄▄▄▄▄  │
- └────────────┘</pre>
+        <svg class="pc-dibujo" viewBox="0 0 160 184" aria-hidden="true" focusable="false">
+          <!-- Patitas -->
+          <path class="casita-linea" d="M24,170 v8 h14 v-8 M80,170 v8 h14 v-8 M130,160 v8 h10 v-12"/>
+          <!-- Caja: tapa, costado y frente -->
+          <path class="casita-linea casita-relleno" d="M12,26 52,8 148,8 106,26 Z"/>
+          <path class="casita-linea casita-relleno" d="M106,26 148,8 V154 L106,170 Z"/>
+          <rect class="casita-linea casita-relleno" x="12" y="26" width="94" height="144" rx="3"/>
+          <!-- Lector de discos -->
+          <rect class="casita-linea pc-fino" x="22" y="38" width="74" height="17" rx="2"/>
+          <path class="casita-linea pc-fino" d="M29,46.5 H76"/>
+          <rect class="casita-copa" x="83" y="44" width="7" height="5" rx="1"/>
+          <!-- Botón de encendido y luz encendida -->
+          <circle class="casita-linea pc-fino" cx="35" cy="80" r="11"/>
+          <path class="casita-linea pc-fino" d="M35,73 V79 M31,76.5 a5,5 0 1 0 8,0"/>
+          <circle class="casita-copa pc-luz" cx="56" cy="80" r="3.5"/>
+          <!-- Dos puertos USB -->
+          <path class="casita-linea pc-fino" d="M70,70 h24 v8 h-24 Z M70,84 h24 v8 h-24 Z M75,74 h14 M75,88 h14"/>
+          <!-- Ranuras de ventilación -->
+          <path class="casita-linea pc-fino" d="M26,112 H92 M26,122 H92 M26,132 H92 M26,142 H92 M26,152 H92"/>
+          <path class="casita-linea pc-fino" d="M118,48 136,40.5 M118,58 136,50.5 M118,68 136,60.5 M118,78 136,70.5"/>
+        </svg>
         <dl class="specs" aria-label="Ficha del equipo">
           <div><dt>equipo</dt><dd>HP ProDesk (antiguo)</dd></div>
           <div><dt>procesador</dt><dd>Intel i5</dd></div>
-          <div><dt>memoria</dt><dd>12 GB de RAM (partió con 8)</dd></div>
-          <div><dt>discos</dt><dd>un SSD para el sistema y un disco duro mecánico para respaldos</dd></div>
+          <div><dt>memoria</dt><dd>16 GB de RAM (partió con 8)</dd></div>
+          <div><dt>discos</dt><dd>un SSD para el sistema, otro SSD para música y videos, y un disco duro mecánico para respaldos</dd></div>
           <div><dt>base</dt><dd>Proxmox</dd></div>
           <div><dt>sistema</dt><dd>Debian</dd></div>
           <div><dt>aplicaciones</dt><dd>Docker</dd></div>
@@ -159,16 +170,16 @@
         </li>
         <li class="capa capa--fierro">
           <span class="capa__nombre">HP ProDesk</span>
-          <span class="capa__texto">El «fierro»: el PC físico, con un Intel i5 y 12 GB de RAM.</span>
+          <span class="capa__texto">El «fierro»: el PC físico, con un Intel i5 y 16 GB de RAM.</span>
         </li>
       </ol>
 
       <div class="aviso" role="note">
-        <h3><span class="comentario" aria-hidden="true">// </span>El límite: 12 GB para todo</h3>
+        <h3><span class="comentario" aria-hidden="true">// </span>El límite: 16 GB para todo</h3>
         <p>
-          La RAM es el espacio de trabajo del computador. Aquí todo comparte esos 12 GB:
-          Proxmox, cada máquina virtual y los contenedores. El equipo partió con 8, y sumé un
-          módulo que tenía guardado, gratis. Cada máquina virtual necesita su propia porción
+          La RAM es el espacio de trabajo del computador. Aquí todo comparte esos 16 GB:
+          Proxmox, cada máquina virtual y los contenedores. El equipo partió con 8, y sumé
+          módulos que tenía guardados, gratis. Cada máquina virtual necesita su propia porción
           de memoria, así que el espacio se acaba rápido si enciendo varias a la vez.
         </p>
       </div>
@@ -274,10 +285,12 @@
 
       <article class="bloque bloque--nuevo">
         <p class="insignia">Nuevo</p>
-        <h3><span class="comentario" aria-hidden="true">// </span>El habitante otaku</h3>
+        <h3><span class="comentario" aria-hidden="true">// </span>CineEnCasita</h3>
         <p>
-          <strong>Navidrome</strong> es mi «Spotify propio», con 2.157 canciones de anime en
-          9,4 GB que junté durante años. <a href="#otaku">Conoce al habitante otaku</a>.
+          Es mi «Netflix propio», hecho con <strong>Jellyfin</strong>. Guarda mis películas y
+          series, les busca la carátula y la descripción, y las veo desde el computador o el
+          celular. El 28 de diciembre hice la primera función en el celular. Es solo para uso
+          personal.
         </p>
       </article>
 
@@ -286,6 +299,14 @@
           <h3><span class="comentario" aria-hidden="true">// </span>Esta página</h3>
           <p>
             Ya está en línea, servida desde el PC de mi casa. Si estás leyendo esto, funciona.
+          </p>
+        </article>
+
+        <article class="bloque">
+          <h3><span class="comentario" aria-hidden="true">// </span>Un panel para los contenedores</h3>
+          <p>
+            Con <strong>Portainer</strong> manejo mis contenedores desde una página web, sin
+            escribir cada orden en la terminal.
           </p>
         </article>
 
@@ -299,18 +320,31 @@
         </article>
 
         <article class="bloque">
-          <h3><span class="comentario" aria-hidden="true">// </span>Un panel para los contenedores</h3>
+          <h3><span class="comentario" aria-hidden="true">// </span>El habitante otaku</h3>
           <p>
-            Con <strong>Portainer</strong> manejo mis contenedores desde una página web, sin
-            escribir cada orden en la terminal.
+            <strong>Navidrome</strong> es mi «Spotify propio», con 2.157 canciones de anime en
+            9,4 GB que junté durante años. También es para uso personal.
+            <a href="#otaku">Conoce al habitante otaku</a>.
+          </p>
+        </article>
+
+        <article class="bloque">
+          <h3><span class="comentario" aria-hidden="true">// </span>Una carpeta en la red</h3>
+          <p>
+            El SSD nuevo aparece en mi computador como una carpeta más, y arrastro ahí la música
+            y los videos. Era una de las cosas que quería lograr: tener mi
+            <strong>propio almacenamiento</strong>. También es solo para mí.
           </p>
         </article>
 
         <article class="bloque">
           <h3><span class="comentario" aria-hidden="true">// </span>Respaldos</h3>
           <p>
-            Hago respaldos completos del servidor en un <strong>segundo disco</strong>. Llegar a
+            Hago respaldos completos del servidor en un <strong>disco aparte</strong>. Llegar a
             eso tuvo <a href="#otros-tropiezos">su propio tropiezo</a>.
+          </p>
+          <p>
+            La música y los videos no entran en esos respaldos, para que no pesen demasiado.
           </p>
         </article>
 
@@ -562,7 +596,7 @@
         </li>
         <li class="capa">
           <time class="capa__nombre" datetime="2026-12-28">28 de diciembre de 2026</time>
-          <span class="capa__texto">Primera conexión a Oracle desde el colegio y simulación de 25 estudiantes a la vez.</span>
+          <span class="capa__texto">Primera conexión a Oracle desde el colegio y simulación de 25 estudiantes a la vez. El servidor llega a 16 GB con un módulo que tenía guardado. Instalé un SSD para música y videos, y abrió CineEnCasita.</span>
         </li>
       </ol>
     </section>
@@ -575,26 +609,6 @@
       <p class="intro">La casita sigue en construcción. Esto es lo próximo en mi lista:</p>
 
       <ul class="por-hacer">
-        <li>
-          <span class="casilla" aria-hidden="true">[ ]</span>
-          <div>
-            <h3>Un SSD para música y videos <span class="sr-only">(pendiente)</span></h3>
-            <p>
-              Quiero sumar un disco para guardarlos y un servidor de video con
-              <strong>Jellyfin</strong>.
-            </p>
-          </div>
-        </li>
-        <li>
-          <span class="casilla" aria-hidden="true">[ ]</span>
-          <div>
-            <h3>Llegar a 16 GB de RAM <span class="sr-only">(pendiente)</span></h3>
-            <p>
-              Encontré un módulo compatible de <strong>4 GB</strong> que tenía guardado. Falta
-              instalarlo.
-            </p>
-          </div>
-        </li>
         <li>
           <span class="casilla" aria-hidden="true">[ ]</span>
           <div>

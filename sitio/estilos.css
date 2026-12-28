@@ -361,15 +361,10 @@ h3, h4 {
   background: rgba(var(--lluvia-color), 0.04);
 }
 
-.ascii {
-  margin: 0;
-  color: var(--acento);
-  font: inherit;
-  font-size: 0.85rem;
-  line-height: 1.2;
-  text-shadow: var(--brillo);
-  justify-self: center;
-}
+/* Usa los trazos de la casita con audífonos (.casita-*) */
+.pc-dibujo { display: block; width: 10rem; height: auto; justify-self: center; }
+.pc-dibujo .pc-fino { stroke-width: 2; }
+.pc-luz { filter: drop-shadow(0 0 3px var(--acento)); }
 
 .specs { margin: 0; display: grid; gap: 0.3rem; }
 .specs div { display: flex; flex-wrap: wrap; gap: 0 0.75rem; }
@@ -665,6 +660,7 @@ h3, h4 {
   .bloque:nth-child(2) { grid-row: span 2; grid-column: 2; }
   .bloque:nth-child(3) { grid-column: 1; }
   .ficha-equipo { grid-template-columns: auto 1fr; gap: 2.5rem; padding: 1.5rem 2rem; }
+  .specs dd { flex: 1; } /* los textos largos bajan de línea dentro de su columna */
   .capa { grid-template-columns: 8.5em 1fr; gap: 1rem; align-items: baseline; }
   .ruta { grid-template-columns: 17rem 1fr; gap: 3rem; align-items: center; }
   .bloques--dos .bloque:nth-child(2) { grid-row: auto; grid-column: auto; }
