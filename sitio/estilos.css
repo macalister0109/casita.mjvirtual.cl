@@ -269,6 +269,7 @@ h1 {
 
 .seguir { margin: 0 0 1.25rem; font-weight: 700; }
 .seguir a { display: inline-block; padding: 0.35rem 0; }
+.seccion > .seguir { margin: 2rem 0 0; }
 
 /* ---------- Secciones ---------- */
 .seccion {
