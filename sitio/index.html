@@ -314,7 +314,7 @@
           </p>
         </article>
 
-        <article class="bloque">
+        <article class="bloque bloque--ancho">
           <h3><span class="comentario" aria-hidden="true">// </span>Una base de datos para practicar</h3>
           <p>
             Instalé <strong>Oracle Database Free</strong> en Docker con el modelo HR, una empresa
@@ -327,12 +327,26 @@
           </p>
           <p>
             Ya no hay que instalar Oracle PC por PC: solo se configura la conexión en SQL
-            Developer. Desde fuera de mi casa solo se puede entrar desde redes que yo autorizo.
+            Developer. El acceso desde fuera de mi casa está restringido.
             Yo también la uso para practicar.
           </p>
           <p>
-            <strong>Cómo va:</strong> lo probé desde mi casa pasando por internet. Falta probarlo
-            en el laboratorio y con todo el curso conectado a la vez.
+            <strong>Cómo va:</strong> primero lo probé desde mi casa pasando por internet. El 28 de
+            diciembre me conecté desde un PC de mi colegio, por WiFi, a la base de datos que está
+            en mi casa. La consulta de empleados respondió en <strong>0,088 segundos</strong> y no
+            hubo que instalar Oracle en ese PC.
+          </p>
+          <p>
+            También simulé un curso completo: 25 usuarios conectándose y consultando al mismo
+            tiempo. Todos recibieron respuesta.
+          </p>
+          <p class="dato">
+            <strong class="dato__cifra">25 de 25 en 3 segundos</strong>
+            <span class="dato__nota">simulación dentro del servidor</span>
+          </p>
+          <p>
+            Eso prueba el servidor, no el WiFi del colegio ni el internet de mi casa. Falta
+            probar desde los PC del laboratorio y con estudiantes reales.
           </p>
         </article>
 
@@ -408,6 +422,19 @@
           </ul>
         </article>
 
+        <article class="bloque bloque--ancho">
+          <h3><span class="comentario" aria-hidden="true">// </span>Más de 2.000 canciones y no encontraba ninguna</h3>
+          <p>
+            Mis carpetas estaban ordenadas por anime, pero Navidrome
+            ordena por los datos que trae cada canción, y muchas de las
+            mías no los tenían.
+          </p>
+          <p>
+            Lo resolví creando <strong>54 listas</strong>, una por carpeta, sin modificar ningún
+            archivo. El 24 de diciembre viajé a ver a mis papás escuchándolas desde el celular.
+          </p>
+        </article>
+
         <article class="bloque">
           <h3><span class="comentario" aria-hidden="true">// </span>Para mis estudiantes</h3>
           <p>También quiero que esta página me acerque a ustedes.</p>
@@ -426,7 +453,7 @@
 
       <p class="intro">
         No todo funcionó a la primera. Este fue el tropiezo más importante, contado como
-        lo mostraría la pantalla de arranque de un servidor. Más abajo hay otros cuatro.
+        lo mostraría la pantalla de arranque de un servidor. Más abajo hay otros cinco.
       </p>
 
       <ol class="registro">
@@ -473,7 +500,7 @@
         </article>
       </div>
 
-      <h3 class="subtitulo subtitulo--aparte" id="otros-tropiezos">Otros cuatro tropiezos</h3>
+      <h3 class="subtitulo subtitulo--aparte" id="otros-tropiezos">Otros cinco tropiezos</h3>
       <div class="bloques bloques--dos">
         <article class="bloque">
           <h4><span class="comentario" aria-hidden="true">// </span>El respaldo en el mismo disco</h4>
@@ -505,6 +532,13 @@
             funcionando. Aprendí a siempre probar la configuración antes de aplicarla.
           </p>
         </article>
+        <article class="bloque">
+          <h4><span class="comentario" aria-hidden="true">// </span>Tenía la música, pero no la encontraba</h4>
+          <p>
+            Aprendí que <strong>guardar bien no basta</strong>: también hay que poder encontrar.
+            Lo cuento en <a href="#otaku">el habitante otaku</a>.
+          </p>
+        </article>
       </div>
     </section>
 
@@ -524,7 +558,11 @@
         </li>
         <li class="capa">
           <time class="capa__nombre" datetime="2026-12-24">24 de diciembre de 2026</time>
-          <span class="capa__texto">Sumé más memoria y llegó el <a href="#otaku">habitante otaku</a>. Además, 25 usuarios de Oracle, cada uno con su propio HR, y conexión desde fuera de casa.</span>
+          <span class="capa__texto">Sumé más memoria y llegó el <a href="#otaku">habitante otaku</a>. Además, 25 usuarios de Oracle, cada uno con su propio HR, y conexión desde fuera de casa. También, 54 listas de música y primer viaje con mi propio Spotify.</span>
+        </li>
+        <li class="capa">
+          <time class="capa__nombre" datetime="2026-12-28">28 de diciembre de 2026</time>
+          <span class="capa__texto">Primera conexión a Oracle desde el colegio y simulación de 25 estudiantes a la vez.</span>
         </li>
       </ol>
     </section>
@@ -550,6 +588,16 @@
         <li>
           <span class="casilla" aria-hidden="true">[ ]</span>
           <div>
+            <h3>Llegar a 16 GB de RAM <span class="sr-only">(pendiente)</span></h3>
+            <p>
+              Encontré un módulo compatible de <strong>4 GB</strong> que tenía guardado. Falta
+              instalarlo.
+            </p>
+          </div>
+        </li>
+        <li>
+          <span class="casilla" aria-hidden="true">[ ]</span>
+          <div>
             <h3>Aprender OPNsense <span class="sr-only">(pendiente)</span></h3>
             <p>
               Un sistema gratuito para armar un <strong>cortafuegos</strong>: el guardián que
@@ -559,7 +607,12 @@
             <p>
               Practicaré en una <strong>red virtual aislada</strong>, y para eso no necesito
               otra tarjeta de red. La segunda tarjeta es solo para proteger una red real.
-              El switch es para probar una configuración de red diferente a la que uso en mi casa.
+              El switch es para probar una configuración de red diferente a la que uso en mi casa,
+              y en el colegio me prestaron uno para practicar.
+            </p>
+            <p>
+              También preparé un experimento para comparar tres situaciones en mi red de práctica:
+              sin filtro, con un filtro simple y con cortafuegos. Todavía no lo hago.
             </p>
           </div>
         </li>
@@ -568,7 +621,8 @@
           <div>
             <h3>Probar Oracle en el laboratorio <span class="sr-only">(pendiente)</span></h3>
             <p>
-              Primero desde un PC, después con varios y al final con todo el curso.
+              Ya funcionó desde un PC del colegio. Faltan los PC del laboratorio, después varios
+              a la vez y al final todo el curso.
             </p>
           </div>
         </li>

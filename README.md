@@ -110,8 +110,9 @@ docker compose logs -f   # ver las visitas y errores en vivo (Ctrl+C para salir)
 ## Antes de publicar cambios
 
 La página no debe mostrar direcciones IP, puertos, direcciones de conexión,
-nombres internos de equipos, usuarios, contraseñas (ni pistas sobre ellas),
-versiones exactas, cómo se filtran las redes autorizadas ni datos que
-identifiquen al colegio, al curso o a estudiantes. En `sitio/` tampoco van
-scripts de administración, archivos de claves ni configuraciones.
+nombres internos de equipos, nombres de redes WiFi, usuarios, contraseñas (ni
+pistas sobre ellas), versiones exactas, cómo se autorizan o filtran las redes
+ni datos que identifiquen al colegio, al curso o a estudiantes. En `sitio/`
+tampoco van scripts de administración, capturas, archivos de claves ni
+configuraciones.
 Revisa eso cada vez que edites el contenido.
