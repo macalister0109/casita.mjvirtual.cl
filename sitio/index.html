@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#050a06" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#f3f0e4" media="(prefers-color-scheme: light)">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23050a06'/%3E%3Cpath d='M6 16 16 7l10 9v10H6z' fill='none' stroke='%2300e63a' stroke-width='2.5' stroke-linejoin='round'/%3E%3Cpath d='M12 21h8' stroke='%2300e63a' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="estilos.css?v=2">
+  <link rel="stylesheet" href="estilos.css?v=3">
   <!-- Aplica el tema guardado antes de pintar, para evitar un parpadeo -->
   <script src="tema-inicial.js"></script>
   <script src="app.js" defer></script>
@@ -201,12 +201,13 @@
 
       <div class="ruta">
         <figure class="diagrama">
-          <svg viewBox="0 0 300 520" role="img" aria-labelledby="diag-titulo diag-desc">
+          <svg viewBox="0 0 300 624" role="img" aria-labelledby="diag-titulo diag-desc">
             <title id="diag-titulo">Diagrama del camino de una visita</title>
             <desc id="diag-desc">
               Tu celular o computador se conecta por internet a un VPS, un servidor arrendado.
               El VPS envía la visita por un túnel privado hasta el servidor que está dentro de mi casa,
-              y la página vuelve por el mismo camino.
+              y la página vuelve por el mismo camino. En ese servidor también está el Linux de
+              estudiantes, separado de esta página y en piloto con un usuario.
             </desc>
 
             <!-- Paquete en movimiento (queda detrás de las cajas) -->
@@ -226,8 +227,8 @@
 
             <!-- Casa -->
             <polyline class="diag-casa" points="22,352 150,286 278,352"/>
-            <rect class="diag-casa" x="34" y="346" width="232" height="164"/>
-            <text class="diag-etiqueta diag-centro" x="150" y="496">mi casa</text>
+            <rect class="diag-casa" x="34" y="346" width="232" height="268"/>
+            <text class="diag-etiqueta diag-centro" x="150" y="600">mi casa</text>
 
             <!-- Cajas -->
             <rect class="diag-caja" x="40" y="10" width="220" height="70" rx="6"/>
@@ -238,9 +239,16 @@
             <text class="diag-nombre diag-centro" x="150" y="180">VPS</text>
             <text class="diag-sub diag-centro" x="150" y="203">servidor arrendado</text>
 
-            <rect class="diag-caja diag-caja--casa" x="56" y="390" width="188" height="76" rx="6"/>
+            <rect class="diag-caja diag-caja--casa" x="48" y="390" width="204" height="180" rx="6"/>
             <text class="diag-nombre diag-centro" x="150" y="421">SERVIDOR</text>
             <text class="diag-sub diag-centro" x="150" y="446">el HP ProDesk</text>
+
+            <!-- Lo que vive dentro del servidor, cada cosa por separado -->
+            <rect class="diag-caja diag-caja--interior" x="60" y="462" width="180" height="34" rx="4"/>
+            <text class="diag-sub diag-centro" x="150" y="484">esta página</text>
+            <rect class="diag-caja diag-caja--interior diag-caja--pruebas" x="60" y="506" width="180" height="52" rx="4"/>
+            <text class="diag-sub diag-centro" x="150" y="528">Linux de estudiantes</text>
+            <text class="diag-etiqueta diag-centro" x="150" y="547">en piloto</text>
           </svg>
         </figure>
 
@@ -260,6 +268,7 @@
           <li>
             <h3>El servidor en casa</h3>
             <p>El HP ProDesk recibe la visita, la página sale del contenedor de Docker y vuelve a ti por el mismo camino, al revés.</p>
+            <p>En el mismo equipo, pero aparte, está el <a href="#bitacora">Linux de estudiantes</a>, todavía en piloto.</p>
           </li>
         </ol>
       </div>
@@ -274,6 +283,73 @@
         <p>
           Para administrar el servidor uso un acceso privado y separado, que no está abierto
           al público.
+        </p>
+      </div>
+
+      <h3 class="subtitulo subtitulo--aparte" id="laboratorio-virtual">Mi laboratorio de cortafuegos <span class="tenue">(en pruebas)</span></h3>
+      <div class="ruta">
+        <figure class="diagrama">
+          <svg viewBox="0 0 300 500" role="img" aria-labelledby="lab-titulo lab-desc">
+            <title id="lab-titulo">Diagrama del laboratorio de cortafuegos, en pruebas</title>
+            <desc id="lab-desc">
+              Internet llega a OPNsense, el cortafuegos. De ahí pasa a una red virtual y luego a un
+              computador virtual que hace de PC de estudiante. El laboratorio está separado de la
+              red de mi casa.
+            </desc>
+
+            <!-- Conexiones -->
+            <line class="diag-linea" x1="150" y1="60" x2="150" y2="136"/>
+            <line class="diag-linea" x1="150" y1="206" x2="150" y2="250"/>
+            <line class="diag-linea" x1="150" y1="320" x2="150" y2="364"/>
+
+            <!-- Límite del laboratorio -->
+            <rect class="diag-casa" x="16" y="104" width="268" height="386"/>
+            <text class="diag-etiqueta diag-centro" x="150" y="470">laboratorio · en pruebas</text>
+
+            <!-- Cajas -->
+            <rect class="diag-caja" x="40" y="10" width="220" height="50" rx="6"/>
+            <text class="diag-nombre diag-centro" x="150" y="41">INTERNET</text>
+
+            <rect class="diag-caja diag-caja--pruebas" x="40" y="136" width="220" height="70" rx="6"/>
+            <text class="diag-nombre diag-centro" x="150" y="166">OPNSENSE</text>
+            <text class="diag-sub diag-centro" x="150" y="189">el cortafuegos</text>
+
+            <rect class="diag-caja diag-caja--pruebas" x="40" y="250" width="220" height="70" rx="6"/>
+            <text class="diag-nombre diag-centro" x="150" y="280">RED VIRTUAL</text>
+            <text class="diag-sub diag-centro" x="150" y="303">aislada de mi casa</text>
+
+            <rect class="diag-caja diag-caja--pruebas" x="40" y="364" width="220" height="70" rx="6"/>
+            <text class="diag-nombre diag-centro" x="150" y="394">PC DE ESTUDIANTE</text>
+            <text class="diag-sub diag-centro" x="150" y="417">computador virtual</text>
+          </svg>
+        </figure>
+
+        <ol class="pasos">
+          <li>
+            <h4>Internet</h4>
+            <p>Desde aquí vienen las páginas que pide el PC de estudiante.</p>
+          </li>
+          <li>
+            <h4>OPNsense</h4>
+            <p>Un sistema gratuito para armar un <strong>cortafuegos</strong>: el guardián que decide qué entra y qué sale de una red.</p>
+          </li>
+          <li>
+            <h4>La red virtual</h4>
+            <p>Una red de prueba, <strong>aislada</strong> de la red de mi casa.</p>
+          </li>
+          <li>
+            <h4>El PC de estudiante</h4>
+            <p>Un computador virtual con el que pruebo qué páginas abren y cuáles no.</p>
+          </li>
+        </ol>
+      </div>
+
+      <div class="aviso" role="note">
+        <h4><span class="comentario" aria-hidden="true">// </span>Esto va aparte</h4>
+        <p>
+          El resto de mi casa <strong>no pasa por OPNsense</strong>, y esta página tampoco.
+          Para practicar así no necesito otra tarjeta de red: la segunda tarjeta es solo para
+          proteger una red real.
         </p>
       </div>
 
@@ -679,6 +755,48 @@
           <time class="capa__nombre" datetime="2026-12-28">28 de diciembre de 2026</time>
           <span class="capa__texto">Primera conexión a Oracle desde el colegio y simulación de 25 estudiantes a la vez. El servidor llega a 16 GB con un módulo que tenía guardado. Instalé un SSD para música y videos, y abrió CineEnCasita.</span>
         </li>
+        <li class="capa">
+          <time class="capa__nombre" datetime="2026-12-29">29 de diciembre de 2026</time>
+          <div class="capa__texto">
+            <h3>Un Linux para cada estudiante</h3>
+            <p>
+              Creé una máquina virtual nueva, separada de mis otros servicios. Ahí cada estudiante
+              tendrá su propio Linux y lo usará desde el navegador, sin instalar nada: terminal,
+              Git, Bash, cron, usuarios y permisos. Si alguien rompe el suyo, se repara sin perder
+              sus archivos.
+            </p>
+            <p>
+              <strong>Cómo va:</strong> es un piloto, con 1 usuario funcionando. El siguiente paso
+              es crear los 25.
+            </p>
+
+            <h3>Cables y switch</h3>
+            <p>
+              Armé mis propios cables de red con la norma T568B, que define el orden de los
+              colores. Después conecté un switch administrable de 16 puertos y entré a su página
+              de administración.
+            </p>
+            <p>
+              <strong>Lo que aprendí:</strong> un puerto quedó a 1 Gbps y el otro a 100 Mbps, así
+              que desde el switch se puede sospechar de un cable mal armado. También, que este
+              modelo separa redes por puerto, pero no usa 802.1Q, el estándar para llevar varias
+              redes por un mismo cable.
+            </p>
+
+            <h3>Mi primer cortafuegos</h3>
+            <p>
+              Instalé OPNsense en una máquina virtual, con una red de prueba aislada de la red de
+              mi casa. Detrás puse un computador virtual que hace de «PC de estudiante»
+              (<a href="#laboratorio-virtual">mira el dibujo</a>). Antes de la regla, una página
+              de juegos cargaba. Después quedó bloqueada, y Wikipedia siguió funcionando.
+            </p>
+            <p>
+              <strong>Lo que aprendí:</strong> al principio la página seguía apareciendo. El
+              cortafuegos ya la bloqueaba, pero el navegador mostraba una copia guardada. Se
+              arregló limpiando el historial.
+            </p>
+          </div>
+        </li>
       </ol>
 
       <p class="seguir"><a href="#lo-que-viene">Sigue leyendo<span class="sr-only">: Lo que viene</span> <span aria-hidden="true">↓</span></a></p>
@@ -695,21 +813,49 @@
         <li>
           <span class="casilla" aria-hidden="true">[ ]</span>
           <div>
-            <h3>Aprender OPNsense <span class="sr-only">(pendiente)</span></h3>
+            <h3>Crear los 25 usuarios de Linux <span class="sr-only">(pendiente)</span></h3>
             <p>
-              Un sistema gratuito para armar un <strong>cortafuegos</strong>: el guardián que
-              decide qué entra y qué sale de una red. Quiero bloquear páginas y aprender a
-              configurarlo desde cero.
+              El piloto funciona con 1 usuario. Falta crear los 25, para que cada estudiante tenga
+              el suyo.
             </p>
+          </div>
+        </li>
+        <li>
+          <span class="casilla" aria-hidden="true">[ ]</span>
+          <div>
+            <h3>Una lista de sitios para adultos <span class="sr-only">(pendiente)</span></h3>
             <p>
-              Practicaré en una <strong>red virtual aislada</strong>, y para eso no necesito
-              otra tarjeta de red. La segunda tarjeta es solo para proteger una red real.
-              El switch es para probar una configuración de red diferente a la que uso en mi casa,
-              y en el colegio me prestaron uno para practicar.
+              Ya bloqueé una página de juegos en mi laboratorio virtual. Ahora quiero sumar una
+              lista de sitios para adultos.
             </p>
+          </div>
+        </li>
+        <li>
+          <span class="casilla" aria-hidden="true">[ ]</span>
+          <div>
+            <h3>Steam, Roblox y Minecraft <span class="sr-only">(pendiente)</span></h3>
             <p>
-              También preparé un experimento para comparar tres situaciones en mi red de práctica:
-              sin filtro, con un filtro simple y con cortafuegos. Todavía no lo hago.
+              Quiero aprender a bloquearlos en el cortafuegos, siempre en mi red de práctica.
+            </p>
+          </div>
+        </li>
+        <li>
+          <span class="casilla" aria-hidden="true">[ ]</span>
+          <div>
+            <h3>DNS cifrado y VPN <span class="sr-only">(pendiente)</span></h3>
+            <p>
+              Los dos permiten <strong>saltarse el filtro</strong>, así que también tengo que
+              aprender a manejarlos.
+            </p>
+          </div>
+        </li>
+        <li>
+          <span class="casilla" aria-hidden="true">[ ]</span>
+          <div>
+            <h3>Comparar tres situaciones <span class="sr-only">(pendiente)</span></h3>
+            <p>
+              Preparé un experimento para mi red de práctica: sin filtro, con un filtro simple y
+              con cortafuegos. Todavía no lo hago.
             </p>
           </div>
         </li>
