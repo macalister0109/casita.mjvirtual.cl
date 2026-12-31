@@ -207,7 +207,7 @@
               Tu celular o computador se conecta por internet a un VPS, un servidor arrendado.
               El VPS envía la visita por un túnel privado hasta el servidor que está dentro de mi casa,
               y la página vuelve por el mismo camino. En ese servidor también está el Linux de
-              estudiantes, separado de esta página y en piloto con un usuario.
+              estudiantes, en una máquina separada: 25 Linux creados y probados en casa.
             </desc>
 
             <!-- Paquete en movimiento (queda detrás de las cajas) -->
@@ -246,9 +246,9 @@
             <!-- Lo que vive dentro del servidor, cada cosa por separado -->
             <rect class="diag-caja diag-caja--interior" x="60" y="462" width="180" height="34" rx="4"/>
             <text class="diag-sub diag-centro" x="150" y="484">esta página</text>
-            <rect class="diag-caja diag-caja--interior diag-caja--pruebas" x="60" y="506" width="180" height="52" rx="4"/>
+            <rect class="diag-caja diag-caja--interior" x="60" y="506" width="180" height="52" rx="4"/>
             <text class="diag-sub diag-centro" x="150" y="528">Linux de estudiantes</text>
-            <text class="diag-etiqueta diag-centro" x="150" y="547">en piloto</text>
+            <text class="diag-etiqueta diag-centro" x="150" y="547">25 listos</text>
           </svg>
         </figure>
 
@@ -268,7 +268,7 @@
           <li>
             <h3>El servidor en casa</h3>
             <p>El HP ProDesk recibe la visita, la página sale del contenedor de Docker y vuelve a ti por el mismo camino, al revés.</p>
-            <p>En el mismo equipo, pero aparte, está el <a href="#bitacora">Linux de estudiantes</a>, todavía en piloto.</p>
+            <p>En el mismo equipo, pero aparte, está el <a href="#linux-estudiantes">Linux de estudiantes</a>: 25 Linux creados y probados en casa.</p>
           </li>
         </ol>
       </div>
@@ -284,6 +284,64 @@
           Para administrar el servidor uso un acceso privado y separado, que no está abierto
           al público.
         </p>
+      </div>
+
+      <h3 class="subtitulo subtitulo--aparte" id="linux-estudiantes">El camino al Linux de estudiantes <span class="tenue">(25 listos)</span></h3>
+      <div class="ruta">
+        <figure class="diagrama">
+          <svg viewBox="0 0 300 510" role="img" aria-labelledby="linux-titulo linux-desc">
+            <title id="linux-titulo">Diagrama del camino al Linux de estudiantes</title>
+            <desc id="linux-desc">
+              El estudiante sale por internet y llega a una puerta con candado, que abre solo desde
+              redes autorizadas. De ahí pasa a mi casa y llega a su Linux. Los 25 están listos, en
+              una máquina separada de mis servicios personales.
+            </desc>
+
+            <!-- Conexiones -->
+            <line class="diag-linea" x1="150" y1="80" x2="150" y2="150"/>
+            <text class="diag-etiqueta" x="164" y="120">internet</text>
+            <line class="diag-linea" x1="150" y1="220" x2="150" y2="350"/>
+
+            <!-- Casa -->
+            <polyline class="diag-casa" points="22,322 150,256 278,322"/>
+            <rect class="diag-casa" x="34" y="316" width="232" height="184"/>
+            <text class="diag-etiqueta diag-centro" x="150" y="484">mi casa</text>
+
+            <!-- Cajas -->
+            <rect class="diag-caja" x="40" y="10" width="220" height="70" rx="6"/>
+            <text class="diag-nombre diag-centro" x="150" y="40">ESTUDIANTE</text>
+            <text class="diag-sub diag-centro" x="150" y="63">desde su navegador</text>
+
+            <rect class="diag-caja" x="40" y="150" width="220" height="70" rx="6"/>
+            <text class="diag-nombre diag-centro" x="150" y="180">PUERTA CON CANDADO</text>
+            <text class="diag-sub diag-centro" x="150" y="203">solo redes autorizadas</text>
+
+            <rect class="diag-caja diag-caja--casa" x="48" y="350" width="204" height="108" rx="6"/>
+            <text class="diag-nombre diag-centro" x="150" y="381">SU LINUX</text>
+            <text class="diag-sub diag-centro" x="150" y="406">25 listos</text>
+            <text class="diag-etiqueta diag-centro" x="150" y="436">en máquina separada</text>
+          </svg>
+        </figure>
+
+        <ol class="pasos">
+          <li>
+            <h4>El estudiante</h4>
+            <p>Abrirá su Linux desde el navegador, sin instalar nada. Su pedido viajará por internet.</p>
+          </li>
+          <li>
+            <h4>La puerta con candado</h4>
+            <p>Los Linux tienen su propia página, con <strong>HTTPS</strong>: la conexión va cifrada. Abre solo desde redes autorizadas.</p>
+          </li>
+          <li>
+            <h4>Mi casa</h4>
+            <p>Si la puerta abre, el pedido llega al servidor que está en mi casa.</p>
+          </li>
+          <li>
+            <h4>Su Linux</h4>
+            <p>Cada estudiante tendrá el suyo. Los 25 viven en una <strong>máquina separada</strong> de mis servicios personales.</p>
+            <p>Están listos en casa. Falta probarlos desde el laboratorio antes de usarlos en clases.</p>
+          </li>
+        </ol>
       </div>
 
       <h3 class="subtitulo subtitulo--aparte" id="laboratorio-virtual">Mi laboratorio de cortafuegos <span class="tenue">(en pruebas)</span></h3>
@@ -797,6 +855,55 @@
             </p>
           </div>
         </li>
+        <li class="capa">
+          <span class="capa__nombre"><time datetime="2026-12-30">30</time> y <time datetime="2026-12-31">31 de diciembre de 2026</time></span>
+          <div class="capa__texto">
+            <h3>Orden en la videoteca</h3>
+            <p>
+              Una serie mostraba todos sus capítulos como si fueran el mismo. La causa: el título
+              tenía un número, y el programa lo confundía con el del episodio.
+            </p>
+            <p>
+              Con un script ordené más de 1.600 videos. Primero hice un ensayo que no cambiaba
+              nada, y el script permitía deshacer todo.
+            </p>
+            <p>
+              <strong>Lo que aprendí:</strong> antes de cambiar muchos archivos, primero se ensaya.
+            </p>
+          </div>
+        </li>
+        <li class="capa">
+          <time class="capa__nombre" datetime="2026-12-31">31 de diciembre de 2026</time>
+          <div class="capa__texto">
+            <h3>Un Linux para cada estudiante: de 1 a 25</h3>
+            <p>
+              Pasé de 1 a 25 Linux, uno por estudiante, que se usan desde el navegador. Simulé al
+              curso completo entrando a la vez: entraron 25 de 25, el último en 2,5 segundos. Con
+              los 25 encendidos y sin uso, ocupan unos 710 MB de memoria. También reinicié la
+              máquina, y todos volvieron solos.
+            </p>
+            <p>
+              Tienen su propia página con candado (HTTPS), que abre solo desde redes autorizadas
+              (<a href="#linux-estudiantes">mira el dibujo</a>). La probé con datos móviles y me
+              cerró la puerta: error 403.
+            </p>
+            <p>
+              <strong>Lo que aprendí:</strong> a veces un error 403 es una buena noticia. También,
+              que la dirección de internet de una casa puede cambiar sola, y hay que revisarla
+              cuando un permiso depende de ella.
+            </p>
+            <p>
+              <strong>Cómo va:</strong> listo en casa. Falta probarlo desde el laboratorio antes de
+              usarlo en clases.
+            </p>
+
+            <h3>Respaldos</h3>
+            <p>
+              Respaldé las dos máquinas principales. La de los 25 Linux pesa 1,39 GB y tardó 40
+              segundos.
+            </p>
+          </div>
+        </li>
       </ol>
 
       <p class="seguir"><a href="#lo-que-viene">Sigue leyendo<span class="sr-only">: Lo que viene</span> <span aria-hidden="true">↓</span></a></p>
@@ -813,10 +920,27 @@
         <li>
           <span class="casilla" aria-hidden="true">[ ]</span>
           <div>
-            <h3>Crear los 25 usuarios de Linux <span class="sr-only">(pendiente)</span></h3>
+            <h3>Probar los Linux desde el laboratorio <span class="sr-only">(pendiente)</span></h3>
             <p>
-              El piloto funciona con 1 usuario. Falta crear los 25, para que cada estudiante tenga
-              el suyo.
+              Los 25 ya están creados y probados en casa. Falta esta prueba antes de usarlos en
+              clases.
+            </p>
+          </div>
+        </li>
+        <li>
+          <span class="casilla" aria-hidden="true">[ ]</span>
+          <div>
+            <h3>Guías de clase para Linux <span class="sr-only">(pendiente)</span></h3>
+            <p>Quiero preparar guías de terminal, permisos, Bash, cron y Git.</p>
+          </div>
+        </li>
+        <li>
+          <span class="casilla" aria-hidden="true">[ ]</span>
+          <div>
+            <h3>Copiar la música y los videos <span class="sr-only">(pendiente)</span></h3>
+            <p>
+              No entran en los respaldos del servidor, así que quiero tener una copia en un segundo
+              disco.
             </p>
           </div>
         </li>
