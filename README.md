@@ -17,6 +17,7 @@ compilación, sin cookies, sin rastreadores y sin recursos de otros servidores.
     ├── index.html       # la página (punto de entrada)
     ├── estilos.css      # diseño, modo claro y oscuro
     ├── app.js           # botón de tema y animación de la portada
+    ├── imagenes/        # capturas recortadas, sin datos internos
     └── tema-inicial.js  # aplica el tema guardado antes de pintar
 ```
 
@@ -113,6 +114,6 @@ La página no debe mostrar direcciones IP, puertos, direcciones de conexión,
 nombres internos de equipos, nombres de redes WiFi, usuarios, contraseñas (ni
 pistas sobre ellas), versiones exactas, cómo se autorizan o filtran las redes
 ni datos que identifiquen al colegio, al curso o a estudiantes. En `sitio/`
-tampoco van scripts de administración, capturas, archivos de claves ni
+tampoco van scripts de administración, capturas sin limpiar, archivos de claves ni
 configuraciones.
 Revisa eso cada vez que edites el contenido.
